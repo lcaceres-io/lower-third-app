@@ -15,24 +15,34 @@
     background: #00FF00; /* chroma key green */
   }
 
-  .lt-wrap {
+  /* 8-column safe-area grid: box occupies columns 3-6 (4 of 8),
+     leaving 2 columns free on each side */
+  .lt-grid {
     position: fixed;
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 8%;
-    transform: translate(-50%, 150%);
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    column-gap: 0;
+    pointer-events: none;
+  }
+
+  .lt-wrap {
+    grid-column: 3 / span 4;
+    transform: translateY(150%);
     transition: transform 0.6s cubic-bezier(.2, .8, .2, 1);
-    max-width: 80vw;
   }
 
   .lt-wrap.visible {
-    transform: translate(-50%, 0);
+    transform: translateY(0);
   }
 
   .lt-box {
     background: #ffffff;
-    border-radius: 10px;
+    border-radius: 0;
     padding: 18px 40px;
-    display: inline-block;
+    width: 100%;
   }
 
   .lt-box h1 {
@@ -45,13 +55,16 @@
     white-space: pre-wrap;
     line-height: 1.1;
     letter-spacing: 0.5px;
+    word-break: break-word;
   }
 </style>
 </head>
 <body>
-  <div class="lt-wrap" id="ltWrap">
-    <div class="lt-box">
-      <h1 id="ltText"></h1>
+  <div class="lt-grid">
+    <div class="lt-wrap" id="ltWrap">
+      <div class="lt-box">
+        <h1 id="ltText"></h1>
+      </div>
     </div>
   </div>
 

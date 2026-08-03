@@ -98,15 +98,21 @@
     overflow: hidden;
   }
 
-  .preview-lt {
+  .preview-grid {
     position: absolute;
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 14px;
-    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .preview-lt {
+    grid-column: 3 / span 4;
     background: #fff;
-    border-radius: 6px;
+    border-radius: 0;
     padding: 8px 18px;
-    max-width: 85%;
+    width: 100%;
   }
 
   .preview-lt h1 {
@@ -140,8 +146,10 @@
 
     <div class="preview-label">Previsualización</div>
     <div class="preview-frame">
-      <div class="preview-lt">
-        <h1 id="previewText"></h1>
+      <div class="preview-grid">
+        <div class="preview-lt">
+          <h1 id="previewText"></h1>
+        </div>
       </div>
     </div>
   </div>
